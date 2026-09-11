@@ -1613,13 +1613,7 @@ set_target_properties(liblzma PROPERTIES
     # On Windows, CMake uses the "lib" prefix with MinGW-w64 but not with
     # other toolchains. Those need to be handled specially to get the DLL
     # file named liblzma.dll instead of lzma.dll.
-    OUTPUT_NAME "liblzma"
-)
-
-set_target_properties(liblzma PROPERTIES
-    RELEASE_POSTFIX _a
-    RELWITHDEBINFO_POSTFIX _a
-    DEBUG_POSTFIX _a_debug
+    OUTPUT_NAME "lzma"
 )
 
 if(WIN32 AND NOT MINGW)
