@@ -614,6 +614,8 @@ set(LIBLZMA_API_HEADERS
 add_library(liblzma
     src/common/mythread.h
     src/common/sysdefs.h
+    src/common/tuklib_cgroup.c
+    src/common/tuklib_cgroup.h
     src/common/tuklib_common.h
     src/common/tuklib_config.h
     src/common/tuklib_integer.h
@@ -1613,13 +1615,7 @@ set_target_properties(liblzma PROPERTIES
     # On Windows, CMake uses the "lib" prefix with MinGW-w64 but not with
     # other toolchains. Those need to be handled specially to get the DLL
     # file named liblzma.dll instead of lzma.dll.
-    OUTPUT_NAME "liblzma"
-)
-
-set_target_properties(liblzma PROPERTIES
-    RELEASE_POSTFIX _a
-    RELWITHDEBINFO_POSTFIX _a
-    DEBUG_POSTFIX _a_debug
+    OUTPUT_NAME "lzma"
 )
 
 if(WIN32 AND NOT MINGW)
